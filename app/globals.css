@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f2a24;
+  color: #f3efe3;
+}
+
+::selection {
+  background-color: rgba(201, 162, 75, 0.35);
+  color: #f3efe3;
+}
+
+/* Garis bawah input bergaya "kop surat" — polos, formal, tanpa kotak */
+.field-line {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(159, 179, 171, 0.35);
+  transition: border-color 200ms ease;
+}
+.field-line:focus {
+  outline: none;
+  border-bottom-color: #c9a24b;
+}
+.field-line:disabled {
+  opacity: 0.4;
+}
+
+.btn-gold {
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -12px rgba(201, 162, 75, 0.55);
+}
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-gold:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
